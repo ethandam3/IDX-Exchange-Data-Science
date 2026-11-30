@@ -14,6 +14,7 @@ Predicting California single-family home **ClosePrice** from CRMLS sold listings
 | 7 | `06_advanced_models.ipynb` | XGBoost (grid search) and LightGBM (Optuna). Best: Optuna-tuned LightGBM, **test R² = 0.885**, median error 7.8% |
 | 8 | `07_evaluation.ipynb` | MAE, RMSE, MAPE, errors by price band and county, 90% conformal price ranges, 12-month walk-forward backtest. Writes `metrics_summary.csv` |
 | 9 | `train_model.py`, `app.py` | Streamlit price app: living area, beds, baths, lot size and ZIP → predicted price with a 90% range. LightGBM on 5 inputs: **test R² = 0.859** on May 2026, median error 8.9%, range coverage 90.0% |
+| 11 | `presentation/` | My Evaluation + App section of the team presentation: slide text, speaking script, and app screenshots |
 | – | `preprocessing.py` | Functions from the earlier, more advanced week 3 version |
 | – | `DistrictAreas2425.zip` | California School District Areas 2024-25 boundaries, used by week 6 |
 
