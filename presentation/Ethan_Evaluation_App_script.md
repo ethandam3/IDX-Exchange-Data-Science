@@ -41,7 +41,7 @@ The same text is in each slide's speaker notes in `Ethan_Evaluation_App_slides.p
 >
 > You only enter five things: living area, bedrooms, bathrooms, lot size, and the ZIP code. The ZIP code matters most. From it, the app looks up where the home is and how expensive homes there usually are.
 >
-> Here is what you get back: the estimated price, the price per square foot, and a box plot. The dark line is the estimate. The box is the range where half of similar homes sell, and the whiskers show where 9 out of 10 sell. So the app doesn't just give one number. It also tells you how sure it is.
+> Here is what you get back: the estimated price and the price per square foot. Below the price is a box plot that shows how sure the model is. The dark line in the middle is the estimate. The green box is where half of similar homes actually sell. The thin line stretching out to 'low' and 'high' is where 9 out of 10 sell. So instead of just one number, the app gives you a realistic range, and the wider the range, the less sure the model is.
 
 
 ## Slide 6: Same House, Three Places  (1 min 15 sec)
