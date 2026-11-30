@@ -10,36 +10,32 @@ st.set_page_config(page_title="CA Home Price Estimator")
 # naturalist board-game look: parchment, watercolor washes, serif type, card panels
 st.markdown("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=EB+Garamond:wght@400;600&display=swap');
-.stApp {
-  background:
-    radial-gradient(ellipse at 10% 0%, rgba(143,178,160,.35), transparent 45%),
-    radial-gradient(ellipse at 95% 15%, rgba(214,168,120,.30), transparent 40%),
-    radial-gradient(ellipse at 50% 110%, rgba(150,170,200,.25), transparent 50%),
-    #f3ead3;
-}
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Lato:wght@300;400;700&display=swap');
+:root { --ink: #1C2026; --paper: #FBFBFB; --grey: #F0F0F0; --rule: #C7C7C7; --muted: #737373; --green: #5DCAA5; }
+.stApp { background: var(--paper); }
 header[data-testid="stHeader"] { background: transparent; }
-html, body, .stApp, p, label, input, div[data-baseweb] { font-family: 'EB Garamond', Georgia, serif !important; }
-h1, h2, h3 { font-family: 'Cormorant Garamond', Georgia, serif !important; color: #3d3324; letter-spacing: .5px; }
-.block-container { background: rgba(251,246,233,.85); border: 2px solid #b9a67e; border-radius: 18px;
-  box-shadow: 0 6px 18px rgba(80,60,30,.15); padding: 2.2rem 2.4rem !important; margin-top: 2rem; }
-.card { border: 2px solid #8c7a55; border-radius: 16px; overflow: hidden; background: #fbf6e9;
-  box-shadow: 0 4px 12px rgba(80,60,30,.18); }
-.card-head { background: linear-gradient(90deg, #5b8a72, #7aa58a); color: #fbf6e9; padding: .5rem 1.2rem;
-  font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 700; letter-spacing: 1px; }
-.card-body { padding: 1rem 1.2rem 1.2rem; }
-.price { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 700; color: #3d3324; line-height: 1.1; }
-.sub { color: #6e5f45; font-size: 1.05rem; }
-.bp { position: relative; height: 46px; margin: 1.2rem 4% .2rem; }
-.bp .whisker { position: absolute; top: 22px; height: 2px; background: #8c7a55; }
-.bp .cap { position: absolute; top: 12px; width: 2px; height: 22px; background: #8c7a55; }
-.bp .box { position: absolute; top: 6px; height: 34px; background: #cfe0d4; border: 2px solid #5b8a72; border-radius: 6px; }
-.bp .mid { position: absolute; top: 0; width: 4px; height: 46px; background: #3d3324; border-radius: 2px; transform: translateX(-50%); }
-.bp-labels { position: relative; height: 3.2rem; margin: 0 4%; color: #6e5f45; font-size: .95rem; }
-.bp-labels span { position: absolute; transform: translateX(-50%); white-space: nowrap; text-align: center; line-height: 1.2; }
-.bp-labels b { color: #3d3324; }
-.chips span { display: inline-block; margin: .7rem .4rem 0 0; padding: .15rem .7rem; border-radius: 999px;
-  background: #e8dcbc; border: 1px solid #b9a67e; font-size: .95rem; }
+html, body, .stApp, p, label, input, div[data-baseweb] { font-family: 'Lato', Arial, sans-serif !important; color: var(--ink); }
+h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif !important; font-weight: 500 !important; color: var(--ink); }
+.block-container { max-width: 820px; padding-top: 2.5rem !important; }
+.eyebrow { font-size: .8rem; letter-spacing: .5px; color: var(--ink); margin-bottom: -.6rem; }
+.rule { border-top: 1px solid var(--ink); margin: .2rem 0 1.2rem; }
+.tag { display: inline-block; background: var(--grey); padding: .1rem .5rem; font-size: 1.05rem; }
+.footer { border-top: 1px solid var(--rule); margin-top: 2rem; padding-top: .4rem; font-size: .8rem; color: var(--ink); }
+.card { border: 1px solid var(--rule); background: #fff; }
+.card-head { background: var(--grey); border-bottom: 1px solid var(--rule); padding: .55rem 1.2rem;
+  font-size: .8rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--ink); }
+.card-body { padding: 1.1rem 1.2rem 1.3rem; }
+.price { font-family: 'Playfair Display', Georgia, serif; font-size: 3rem; font-weight: 500; color: var(--ink); line-height: 1.1; }
+.sub { color: var(--muted); font-size: 1rem; margin-top: .2rem; }
+.bp { position: relative; height: 46px; margin: 1.4rem 4% .2rem; }
+.bp .whisker { position: absolute; top: 22px; height: 1px; background: var(--ink); }
+.bp .cap { position: absolute; top: 13px; width: 1px; height: 20px; background: var(--ink); }
+.bp .box { position: absolute; top: 7px; height: 32px; background: var(--green); opacity: .85; }
+.bp .mid { position: absolute; top: 0; width: 3px; height: 46px; background: var(--ink); transform: translateX(-50%); }
+.bp-labels { position: relative; height: 3.2rem; margin: 0 4%; color: var(--muted); font-size: .9rem; }
+.bp-labels span { position: absolute; transform: translateX(-50%); white-space: nowrap; text-align: center; line-height: 1.25; }
+.bp-labels b { color: var(--ink); }
+.chips span { display: inline-block; margin: .8rem .4rem 0 0; padding: .15rem .65rem; background: var(--grey); font-size: .9rem; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -55,7 +51,9 @@ if "box" not in m:
     st.stop()
 zips = m["zip_info"]
 
+st.markdown('<div class="eyebrow">05&nbsp;&nbsp;Evaluation + App</div>', unsafe_allow_html=True)
 st.title("California Home Price Estimator")
+st.markdown('<span class="tag">Estimate any California single-family home</span><div class="rule"></div>', unsafe_allow_html=True)
 st.caption("Predicts the sale price of a single-family home from CRMLS sales. "
            f"LightGBM trained on {m['trained_on']}.")
 
@@ -111,3 +109,5 @@ with st.expander("How accurate is this?"):
              f"typical error **{mt['median_pct_error']:.1%}**, and the 90% range contained the real price "
              f"**{mt['range_coverage']:.1%}** of the time. Least accurate for luxury homes, since views and "
              "finishes aren't in the data.")
+
+st.markdown('<div class="footer">IDX Exchange · Group 76</div>', unsafe_allow_html=True)
