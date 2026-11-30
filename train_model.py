@@ -90,9 +90,11 @@ assert 0.85 <= metrics["range_coverage"] <= 0.95, "price ranges are badly calibr
 
 # 3) final model on the newest 12 months; its range widths come from May
 lo, hi = range_widths(m, may)
+may_err = np.log(may[TARGET].values) - np.log(pred)
+box = (np.quantile(may_err, 0.25), np.quantile(may_err, 0.75))   # middle 50%, for the app's box plot
 final = fit(window("2026-06"))
 zips = final["counts"][final["counts"] >= MIN_ZIP_SALES].index
-final.update(zip_info=zip_info.loc[zips], counties=COUNTIES, inputs=INPUTS, range=(lo, hi),
+final.update(zip_info=zip_info.loc[zips], counties=COUNTIES, inputs=INPUTS, range=(lo, hi), box=box,
              metrics=metrics, trained_on="Jun 2025 – May 2026")
 joblib.dump(final, "model.joblib")
 print(f"Saved model.joblib: {len(zips):,} ZIPs, 90% range = {np.exp(lo) - 1:+.0%} / {np.exp(hi) - 1:+.0%}")

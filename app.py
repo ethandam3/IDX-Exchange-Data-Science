@@ -30,11 +30,14 @@ h1, h2, h3 { font-family: 'Cormorant Garamond', Georgia, serif !important; color
 .card-body { padding: 1rem 1.2rem 1.2rem; }
 .price { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 700; color: #3d3324; line-height: 1.1; }
 .sub { color: #6e5f45; font-size: 1.05rem; }
-.range { position: relative; height: 12px; margin: 1.1rem 0 .35rem; border-radius: 6px;
-  background: linear-gradient(90deg, #c9b88f, #d6a878 50%, #c9b88f); }
-.dot { position: absolute; top: -5px; width: 22px; height: 22px; border-radius: 50%; background: #5b8a72;
-  border: 3px solid #fbf6e9; box-shadow: 0 1px 4px rgba(0,0,0,.3); transform: translateX(-50%); }
-.ends { display: flex; justify-content: space-between; color: #6e5f45; font-size: 1rem; }
+.bp { position: relative; height: 46px; margin: 1.2rem 4% .2rem; }
+.bp .whisker { position: absolute; top: 22px; height: 2px; background: #8c7a55; }
+.bp .cap { position: absolute; top: 12px; width: 2px; height: 22px; background: #8c7a55; }
+.bp .box { position: absolute; top: 6px; height: 34px; background: #cfe0d4; border: 2px solid #5b8a72; border-radius: 6px; }
+.bp .mid { position: absolute; top: 0; width: 4px; height: 46px; background: #3d3324; border-radius: 2px; transform: translateX(-50%); }
+.bp-labels { position: relative; height: 3.2rem; margin: 0 4%; color: #6e5f45; font-size: .95rem; }
+.bp-labels span { position: absolute; transform: translateX(-50%); white-space: nowrap; text-align: center; line-height: 1.2; }
+.bp-labels b { color: #3d3324; }
 .chips span { display: inline-block; margin: .7rem .4rem 0 0; padding: .15rem .7rem; border-radius: 999px;
   background: #e8dcbc; border: 1px solid #b9a67e; font-size: .95rem; }
 </style>
@@ -47,6 +50,9 @@ def load():
 
 
 m = load()
+if "box" not in m:
+    st.error("model.joblib is out of date. Run `python train_model.py`, then restart the app.")
+    st.stop()
 zips = m["zip_info"]
 
 st.title("California Home Price Estimator")
@@ -72,20 +78,32 @@ X["County"] = pd.Categorical([info["County"]], categories=m["counties"])
 price = float(np.exp(m["model"].predict(X)[0]))
 lo, hi = price * np.exp(m["range"][0]), price * np.exp(m["range"][1])
 
-pos = 100 * (np.log(price) - np.log(lo)) / (np.log(hi) - np.log(lo))   # where the estimate sits in the range
+q1, q3 = price * np.exp(m["box"][0]), price * np.exp(m["box"][1])
+at = lambda v: 100 * (np.log(v) - np.log(lo)) / (np.log(hi) - np.log(lo))   # position on a log scale, lo = 0%, hi = 100%
 st.markdown(f"""
 <div class="card">
   <div class="card-head">Estimated Sale Price · ZIP {zip_code}</div>
   <div class="card-body">
     <div class="price">${price:,.0f}</div>
     <div class="sub">{info['County']} County · ${price / living:,.0f} per sq ft</div>
-    <div class="range"><div class="dot" style="left:{pos:.0f}%"></div></div>
-    <div class="ends"><span>${lo:,.0f}</span><span>90% range</span><span>${hi:,.0f}</span></div>
+    <div class="bp">
+      <div class="whisker" style="left:0%; width:100%"></div>
+      <div class="cap" style="left:0%"></div><div class="cap" style="left:100%"></div>
+      <div class="box" style="left:{at(q1):.1f}%; width:{at(q3) - at(q1):.1f}%"></div>
+      <div class="mid" style="left:{at(price):.1f}%"></div>
+    </div>
+    <div class="bp-labels">
+      <span style="left:0%">${lo / 1e3:,.0f}K<br>low</span>
+      <span style="left:{at(q1):.1f}%">${q1 / 1e3:,.0f}K</span>
+      <span style="left:{at(price):.1f}%; top:1.5rem"><b>estimate</b></span>
+      <span style="left:{at(q3):.1f}%">${q3 / 1e3:,.0f}K</span>
+      <span style="left:100%">${hi / 1e3:,.0f}K<br>high</span>
+    </div>
     <div class="chips"><span>{living:,} sq ft</span><span>{beds} bed</span><span>{baths} bath</span><span>{lot:,} sq ft lot</span></div>
   </div>
 </div>
 """, unsafe_allow_html=True)
-st.caption("About 9 in 10 homes sell inside the 90% range.")
+st.caption("Box: half of homes like this sell in this range. Whiskers: 9 in 10 do. Line: the estimate.")
 
 with st.expander("How accurate is this?"):
     mt = m["metrics"]
