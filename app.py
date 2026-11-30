@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
-st.set_page_config(page_title="CA Home Price Estimator", page_icon="🪶")
+st.set_page_config(page_title="CA Home Price Estimator")
 
 # naturalist board-game look: parchment, watercolor washes, serif type, card panels
 st.markdown("""
@@ -49,7 +49,7 @@ def load():
 m = load()
 zips = m["zip_info"]
 
-st.title("🪶 California Home Price Estimator")
+st.title("California Home Price Estimator")
 st.caption("Predicts the sale price of a single-family home from CRMLS sales. "
            f"LightGBM trained on {m['trained_on']}.")
 
