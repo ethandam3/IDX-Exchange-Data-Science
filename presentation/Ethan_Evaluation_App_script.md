@@ -10,11 +10,11 @@ The same text is in each slide's speaker notes in `Ethan_Evaluation_App_slides.p
 
 ## Slide 2: How Accurate Is It?  (50 sec)
 
-> First, how accurate is it? We tested the final blend on 12,175 homes sold in April 2026, a month it never trained on.
+> First, how accurate is it? We tested the final model on 12,175 homes sold in April 2026, a month it never saw while training. So it had to price homes it had never seen, just like it would in real life.
 >
-> The typical home was priced within 7.1 percent of what it actually sold for. Almost two out of three homes, 64 percent, were within 10 percent, and 87 percent were within 20 percent, so big misses are rare.
+> The typical error was 7.1 percent. That means half of the homes were priced within 7.1 percent of what they actually sold for. For a typical 910 thousand dollar home, that's about 64 thousand dollars.
 >
-> In dollars, the typical miss is about 64 thousand dollars. That sounds like a lot, but most of it comes from expensive homes, where even a small percent is a big dollar amount.
+> About two out of three homes were priced within 10 percent, and about seven out of eight within 20 percent. So the model is usually close, and big misses are rare.
 
 
 ## Slide 3: Where It Works Best  (1 min)
@@ -57,7 +57,7 @@ The same text is in each slide's speaker notes in `Ethan_Evaluation_App_slides.p
 
 ---
 
-**If you run short:** on slide 6, add a second example, such as the same San Diego house at 3,000 sq ft.
+**If you run short:** on slide 6, add a second example, such as the same San Diego house at 3,000 sq ft.  
 **If you run long:** on slide 3, skip the line about old and large homes.
 
 **If someone asks why the app's numbers differ from the blend:** "The app runs a simpler 5-input version of the model so anyone can use it."
